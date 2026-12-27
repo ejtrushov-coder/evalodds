@@ -5,7 +5,7 @@ const day=/^\d{4}-\d{2}-\d{2}$/,num=(v,a,b)=>typeof v==='number'&&v>=a&&v<=b,htt
 ok(day.test(D.updated)&&D.updated<=tomorrow,'updated date is wrong');ok(https(D.site.url),'site url');
 const ids=new Set();
 for(const p of D.plans){const e=p.eval,f=p.funded,t=p.id;ok(/^[a-z0-9-]+$/.test(t)&&!ids.has(t),t+': id');ids.add(t);
-  ok(p.firm&&p.plan&&p.size,t+': names');ok(num(p.price.fee,5,2000),t+': price');ok(['sale','list'].includes(p.price.kind),t+': price kind');
+  ok(p.firm&&p.plan&&p.size,t+': names');ok(num(p.price.fee,5,2000),t+': price');ok(e.limitDays===undefined||num(e.limitDays,5,365),t+': time limit');ok(['sale','list'].includes(p.price.kind),t+': price kind');
   ok(num(e.T,200,30000)&&num(e.dd,200,15000)&&e.T/e.dd>=.8&&e.T/e.dd<=4,t+': target and max loss');ok(num(e.cons,0,1)&&num(f.cons,0,1),t+': best-day rule is a fraction');
   ok(num(f.split,.5,1),t+': split');ok(f.share===1||f.share===.5,t+': share');ok(f.cap===null||num(f.cap,100,50000),t+': cap');ok(num(f.days,0,30)&&num(f.min,0,2000)&&num(f.buffer,0,15000),t+': payout rules');
   ok(e.lock===null||num(e.lock,0,500),t+': lock');ok(p.sources.length&&p.sources.every(https),t+': needs a source');ok(https(p.url)&&(p.affiliate===null||https(p.affiliate)),t+': links');ok(day.test(p.checked)&&p.checked<=tomorrow,t+': checked date')}

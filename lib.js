@@ -2,14 +2,14 @@
 const money=v=>(v<0?'\u2212':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US');
 const pct=v=>v>0&&v<.01?'<1%':Math.round(v*100)+'%';
 /* Turns a plan from data.json plus a trader into simulator input. Risk is a share of the plan's max loss, so sizes compare fairly. */
-function toCfg(p,t){return{...p.eval,lock:p.eval.lock===null?1e9:p.eval.lock,fee:p.price.fee,act:p.price.activation||0,monthly:p.price.monthly?1:0,
+function toCfg(p,t){return{...p.eval,lock:p.eval.lock===null?1e9:p.eval.lock,limit:p.eval.limitDays?Math.round(p.eval.limitDays*5/7):0,fee:p.price.fee,act:p.price.activation||0,monthly:p.price.monthly?1:0,
   f:{...p.funded,cap:p.funded.cap===null?1e9:p.funded.cap},p:t.win/100,rr:t.rr,riskE:p.eval.dd*t.riskE/100,riskF:p.eval.dd*t.riskF/100,tpd:t.tpd,stopL:t.stop,tilt:t.tilt/100,n:t.sample||0,cost:t.fees,wait:0}}
 const TRADERS={none:{name:'Coin flip',note:'Wins 50% of trades and makes $1 for every $1 risked.',win:50,rr:1,riskE:12.5,riskF:10,tpd:2,stop:2,tilt:10,sample:0,fees:4},
   small:{name:'Decent',note:'Wins 52% of trades and makes $1.25 for every $1 risked.',win:52,rr:1.25,riskE:12.5,riskF:10,tpd:2,stop:2,tilt:10,sample:0,fees:4},
   strong:{name:'Sharp',note:'Wins 55% of trades and makes $1.50 for every $1 risked.',win:55,rr:1.5,riskE:12.5,riskF:10,tpd:2,stop:2,tilt:10,sample:0,fees:4}};
 function rows(p){const e=p.eval,f=p.funded;return[
   ['Profit target',money(e.T)],['Max loss',money(e.dd)],['Eval drawdown trails',e.intra?'Live, with open profit':'At the close'],['Funded drawdown trails',f.intra?'Live, with open profit':'At the close'],
-  ['Daily loss limit',e.dll?money(e.dll)+(e.hard?', ends the account':', locks you out for the day'):'None'],['Eval best-day rule',e.cons?Math.round(e.cons*100)+'% of profit':'None'],['Minimum eval days',String(e.minDays)],
+  ['Daily loss limit',e.dll?money(e.dll)+(e.hard?', ends the account':', locks you out for the day'):'None'],['Eval best-day rule',e.cons?Math.round(e.cons*100)+'% of profit':'None'],['Minimum eval days',String(e.minDays)],['Time to pass the eval',e.limitDays?e.limitDays+' calendar days':'No limit found'],
   ['Winning days per payout',f.days?f.days+' of '+money(f.dayMin)+' or more':f.goal?'None, '+money(f.goal)+' profit per cycle':'None'],['Funded best-day rule',f.cons?Math.round(f.cons*100)+'% of profit':'None'],['Buffer you must keep',f.buffer?money(f.buffer):'None'],
   ['Payout cap',f.cap===null?'None listed':money(f.cap)+(f.share<1?', up to half your profit':'')],['Your split',Math.round(f.split*100)+'%'],['Price',priceText(p)]]}
 function priceText(p){const q=p.price;return money(q.fee)+(q.monthly?' a month':'')+(q.activation?' + '+money(q.activation)+' activation':'')+(q.kind==='sale'?' on sale':'')}
@@ -59,7 +59,7 @@ function engineSource(self){
       if(dead){if(ev)ev.push(d,Y[o+d],i,stage);break}
       if(!stage){
         evalDays=d;
-        if(days>=c.minDays&&bal>=Math.max(c.T,best/cons)){pass=d;stage=1;bal=0;floor=-c.dd;peak=0;best=0;days=0;if(dayLog)dayLog.passed=1}
+        if(days>=c.minDays&&bal>=Math.max(c.T,best/cons)){pass=d;stage=1;bal=0;floor=-c.dd;peak=0;best=0;days=0;if(dayLog)dayLog.passed=1}else if(c.limit&&d>=c.limit){d++;break}
       }else{
         if(pnl>=f.dayMin)wd++;
         const cyc=bal-base,av=Math.min(f.cap,f.share<1?bal*f.share:bal-f.buffer),ask=c.wait?f.cap:Math.max(f.min,Math.min(500,f.cap));

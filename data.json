@@ -411,7 +411,8 @@
     "dll": 0,
     "hard": 0,
     "cons": 0,
-    "minDays": 1
+    "minDays": 1,
+    "limitDays": 30
    },
    "funded": {
     "days": 5,
@@ -429,11 +430,14 @@
     "intra": 1
    },
    "sources": [
+    "https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/",
+    "https://apextraderfunding.com/help-center/intraday-trailing-drawdown-accounts/intraday-trailing-drawdown-payouts",
     "https://tradetanto.com/learn/apex-trader-funding-rules-what-you-need-to-know",
     "https://selectpropfirms.com/futures/"
    ],
    "assumed": [
-    "The eval trail is modelled as never locking before the target."
+    "Apex says the eval trail follows the peak and gives no stopping point, so it is modelled as never locking.",
+    "The funded daily limit depends on your tier. The $1,000 figure is from a third-party guide."
    ],
    "url": "https://apextraderfunding.com",
    "affiliate": null,
@@ -443,6 +447,12 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-26",
+   "plan": "apex-intraday-50k",
+   "what": "You get 30 calendar days to pass the eval, with no extensions. The odds now count it.",
+   "source": "https://apextraderfunding.com/help-center/evaluation-accounts-ea/intraday-trailing-drawdown-evaluations/"
+  },
   {
    "date": "2026-12-26",
    "plan": "topstep-50k",
