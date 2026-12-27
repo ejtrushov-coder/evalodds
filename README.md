@@ -20,4 +20,4 @@ Set `affiliate` (and `code`, if there is one) on a plan in `data.json`, and put 
 Change `site.url` in `data.json`, then set the domain in the repo under Settings > Pages.
 
 ## Look
-`src/race.js` is the 3D race, `src/app.js` the page, `src/style.css` the styles. Badge letters and jacket colors live in `LOOK` in `lib.js`; a new plan without an entry gets a spare color. `src/og.jpg` is the picture shown when the link is shared. Fonts (Big Shoulders, Instrument Sans) are bundled under the SIL Open Font License.
+`src/flow.js` draws the hundred threads, `src/app.js` runs the page, `src/style.css` holds the styles. `src/og.jpg` is the picture shown when the link is shared. The typeface (Red Hat Display) is bundled under the SIL Open Font License.
