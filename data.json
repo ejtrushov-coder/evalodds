@@ -1,0 +1,477 @@
+{
+ "site": {
+  "name": "EvalOdds",
+  "url": "https://ejtrushov-coder.github.io/evalodds"
+ },
+ "updated": "2026-12-26",
+ "plans": [
+  {
+   "id": "lucidflex-50k",
+   "firm": "Lucid Trading",
+   "plan": "LucidFlex",
+   "size": "50K",
+   "price": {
+    "fee": 115,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 100,
+    "dll": 1200,
+    "hard": 0,
+    "cons": 0.4,
+    "minDays": 1
+   },
+   "funded": {
+    "days": 5,
+    "dayMin": 150,
+    "cons": 0,
+    "buffer": 0,
+    "share": 0.5,
+    "cap": 2000,
+    "split": 0.9,
+    "lock": 100,
+    "min": 500,
+    "goal": 0,
+    "dll": 1200,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://phidiaspropfirm.com/?p=18549",
+    "https://phidiaspropfirm.com/?p=18324"
+   ],
+   "assumed": [
+    "The $1,200 daily limit is the 50K figure listed for LucidPro. You can buy this plan without one.",
+    "List price is worked out from the published 30%-off price."
+   ],
+   "url": "https://lucidtrading.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "lucidpro-50k",
+   "firm": "Lucid Trading",
+   "plan": "LucidPro",
+   "size": "50K",
+   "price": {
+    "fee": 172,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 100,
+    "dll": 1200,
+    "hard": 0,
+    "cons": 0,
+    "minDays": 1
+   },
+   "funded": {
+    "days": 0,
+    "dayMin": 0,
+    "cons": 0.4,
+    "buffer": 2100,
+    "share": 1,
+    "cap": 2000,
+    "split": 0.9,
+    "lock": 100,
+    "min": 500,
+    "goal": 500,
+    "dll": 1200,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://phidiaspropfirm.com/?p=18549",
+    "https://support.lucidtrading.com/en/articles/12890092",
+    "https://selectpropfirms.com/futures/"
+   ],
+   "assumed": [],
+   "url": "https://lucidtrading.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "lucidpro-25k",
+   "firm": "Lucid Trading",
+   "plan": "LucidPro",
+   "size": "25K",
+   "price": {
+    "fee": 108,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 1250,
+    "dd": 1000,
+    "intra": 0,
+    "lock": 100,
+    "dll": 600,
+    "hard": 0,
+    "cons": 0,
+    "minDays": 1
+   },
+   "funded": {
+    "days": 0,
+    "dayMin": 0,
+    "cons": 0.4,
+    "buffer": 1100,
+    "share": 1,
+    "cap": 1000,
+    "split": 0.9,
+    "lock": 100,
+    "min": 500,
+    "goal": 250,
+    "dll": 600,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://phidiaspropfirm.com/?p=18549",
+    "https://support.lucidtrading.com/en/articles/12890092"
+   ],
+   "assumed": [
+    "List price is worked out from the published 30%-off price."
+   ],
+   "url": "https://lucidtrading.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "p1-elite-50k",
+   "firm": "P1 Futures",
+   "plan": "P1 Elite",
+   "size": "50K",
+   "price": {
+    "fee": 198,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 2500,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 0,
+    "dll": 1000,
+    "hard": 1,
+    "cons": 0.4,
+    "minDays": 3
+   },
+   "funded": {
+    "days": 3,
+    "dayMin": 150,
+    "cons": 0.4,
+    "buffer": 2000,
+    "share": 1,
+    "cap": 2000,
+    "split": 0.8,
+    "lock": 0,
+    "min": 500,
+    "goal": 0,
+    "dll": 1000,
+    "hard": 1,
+    "intra": 0
+   },
+   "sources": [
+    "https://www.p1futures.com/pricing/"
+   ],
+   "assumed": [
+    "Minimum payout is not published, so $500 is used."
+   ],
+   "url": "https://www.p1futures.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "topstep-50k",
+   "firm": "Topstep",
+   "plan": "Combine",
+   "size": "50K",
+   "price": {
+    "fee": 49,
+    "monthly": 1,
+    "activation": 149,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 0,
+    "dll": 0,
+    "hard": 0,
+    "cons": 0.55,
+    "minDays": 2
+   },
+   "funded": {
+    "days": 5,
+    "dayMin": 150,
+    "cons": 0,
+    "buffer": 0,
+    "share": 0.5,
+    "cap": 2000,
+    "split": 0.9,
+    "lock": 0,
+    "min": 125,
+    "goal": 0,
+    "dll": 0,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://help.topstep.com/topstep-llc/en/articles/8284197-trading-combine-parameters",
+    "https://help.topstep.com/en/articles/8284233-payout-policy"
+   ],
+   "assumed": [],
+   "url": "https://www.topstep.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "tradeify-select-flex-50k",
+   "firm": "Tradeify",
+   "plan": "Select Flex",
+   "size": "50K",
+   "price": {
+    "fee": 174,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 100,
+    "dll": 0,
+    "hard": 0,
+    "cons": 0.4,
+    "minDays": 3
+   },
+   "funded": {
+    "days": 5,
+    "dayMin": 150,
+    "cons": 0,
+    "buffer": 0,
+    "share": 0.5,
+    "cap": 2500,
+    "split": 0.9,
+    "lock": 100,
+    "min": 250,
+    "goal": 0,
+    "dll": 0,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+    "https://pickmytrade.trade/prop-firm-faq/tradeify-faq/"
+   ],
+   "assumed": [
+    "The point where the max loss stops trailing is set at the starting balance plus $100."
+   ],
+   "url": "https://tradeify.co",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "mffu-rapid-50k",
+   "firm": "My Funded Futures",
+   "plan": "Rapid",
+   "size": "50K",
+   "price": {
+    "fee": 209,
+    "monthly": 0,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 100,
+    "dll": 0,
+    "hard": 0,
+    "cons": 0.5,
+    "minDays": 2
+   },
+   "funded": {
+    "days": 0,
+    "dayMin": 0,
+    "cons": 0,
+    "buffer": 2100,
+    "share": 1,
+    "cap": null,
+    "split": 0.9,
+    "lock": 100,
+    "min": 500,
+    "goal": 0,
+    "dll": 0,
+    "hard": 0,
+    "intra": 1
+   },
+   "sources": [
+    "https://phidiaspropfirm.com/education/myfundedfutures-rapid-plan",
+    "https://propfirmpinescripts.com/myfundedfutures.html"
+   ],
+   "assumed": [],
+   "url": "https://myfundedfutures.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "alpha-zero-50k",
+   "firm": "Alpha Futures",
+   "plan": "Zero",
+   "size": "50K",
+   "price": {
+    "fee": 139,
+    "monthly": 1,
+    "activation": 0,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 0,
+    "lock": 0,
+    "dll": 1000,
+    "hard": 0,
+    "cons": 0,
+    "minDays": 1
+   },
+   "funded": {
+    "days": 5,
+    "dayMin": 200,
+    "cons": 0.4,
+    "buffer": 0,
+    "share": 1,
+    "cap": 1500,
+    "split": 0.9,
+    "lock": 0,
+    "min": 500,
+    "goal": 0,
+    "dll": 1000,
+    "hard": 0,
+    "intra": 0
+   },
+   "sources": [
+    "https://blog.traderspost.io/article/alpha-futures-zero-plan"
+   ],
+   "assumed": [
+    "The point where the max loss stops trailing is set at the starting balance.",
+    "Minimum payout is not stated, so $500 is used."
+   ],
+   "url": "https://alpha-futures.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  },
+  {
+   "id": "apex-intraday-50k",
+   "firm": "Apex Trader Funding",
+   "plan": "Intraday Trail",
+   "size": "50K",
+   "price": {
+    "fee": 249,
+    "monthly": 0,
+    "activation": 99,
+    "kind": "list"
+   },
+   "eval": {
+    "T": 3000,
+    "dd": 2000,
+    "intra": 1,
+    "lock": null,
+    "dll": 0,
+    "hard": 0,
+    "cons": 0,
+    "minDays": 1
+   },
+   "funded": {
+    "days": 5,
+    "dayMin": 200,
+    "cons": 0.5,
+    "buffer": 2100,
+    "share": 1,
+    "cap": 1500,
+    "split": 1,
+    "lock": 100,
+    "min": 500,
+    "goal": 0,
+    "dll": 1000,
+    "hard": 0,
+    "intra": 1
+   },
+   "sources": [
+    "https://tradetanto.com/learn/apex-trader-funding-rules-what-you-need-to-know",
+    "https://selectpropfirms.com/futures/"
+   ],
+   "assumed": [
+    "The eval trail is modelled as never locking before the target."
+   ],
+   "url": "https://apextraderfunding.com",
+   "affiliate": null,
+   "code": null,
+   "checked": "2026-12-26",
+   "note": ""
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-26",
+   "plan": "topstep-50k",
+   "what": "Best-day limit in the Combine reads 55% of the target. Many guides still say 50%.",
+   "source": "https://help.topstep.com/topstep-llc/en/articles/8284197-trading-combine-parameters"
+  },
+  {
+   "date": "2026-12-26",
+   "plan": "p1-elite-50k",
+   "what": "Target is $2,500 with a 40% best-day rule. Older pages list $3,000 and 50%.",
+   "source": "https://www.p1futures.com/pricing/"
+  },
+  {
+   "date": "2026-12-26",
+   "plan": "lucidflex-50k",
+   "what": "Standard eval best-day rule is 40%, and 50% is now a paid add-on.",
+   "source": "https://phidiaspropfirm.com/?p=18549"
+  },
+  {
+   "date": "2026-09-01",
+   "plan": "tradeify-select-flex-50k",
+   "what": "Payout cap drops to $2,500 on 50K accounts bought from this date. It was $3,000.",
+   "source": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts"
+  },
+  {
+   "date": "2026-04-28",
+   "plan": "topstep-50k",
+   "what": "Standard path payout cap on the 50K cut to $2,000. It was $5,000.",
+   "source": "https://phidiaspropfirm.com/education/topstep-payout-rules"
+  }
+ ]
+}

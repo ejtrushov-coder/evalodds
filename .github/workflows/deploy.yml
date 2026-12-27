@@ -1,0 +1,23 @@
+name: Test, build and publish
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: true}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.out.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 2}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Block a bad update
+        run: if git show HEAD~1:data.json > /tmp/old.json 2>/dev/null && ! git log -1 --pretty=%B | grep -q '\[links\]'; then node test.mjs /tmp/old.json; else node test.mjs; fi
+      - run: node build.mjs && node test.mjs --site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: dist}
+      - id: out
+        uses: actions/deploy-pages@v4

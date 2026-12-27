@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EvalOdds: which prop firm eval pays out</title>
+<meta name="claude:search" content="A ranking of futures prop firm evaluation accounts by simulated odds of reaching a first payout. A visitor picks how good a trader they are, or sets their own win rate and risk, and every account re-ranks. Includes rules, fees per payout, a side-by-side comparison and a log of rule changes. Also known as a prop firm comparison site or challenge pass rate calculator.">
+<meta name="description" content="Futures prop firm accounts ranked by simulated odds of getting a first payout, with current rules, fees per payout and a log of every rule change.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306222e'/%3E%3Crect x='6' y='8' width='20' height='6' fill='%23ff2e7e'/%3E%3Crect x='6' y='18' width='12' height='6' fill='%23dff1f7'/%3E%3C/svg%3E">
+<!--HEAD-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top w"><a class="logo" href="#top">EvalOdds</a><a href="#compare">Compare</a><a href="#changes">Rule changes</a><a href="#method">Method</a></header>
+<main id="top">
+  <div class="hero w">
+    <h1 id="h">Which prop firm eval actually pays you</h1>
+    <p id="sub">Every account below was traded thousands of times by the same simulated trader under its real rules.</p>
+    <div class="seg" id="edge" role="group" aria-label="How good is the trader"><button data-e="none" aria-pressed="false">No edge</button><button data-e="small" aria-pressed="true">Small edge</button><button data-e="strong" aria-pressed="false">Strong edge</button><button data-e="own" aria-pressed="false">My numbers</button></div>
+    <div id="sl" hidden></div>
+    <p class="fine" id="who"></p>
+  </div>
+  <div class="w"><ol id="list"><!--LIST--></ol><p class="fine" id="disc" style="margin-top:12px"><!--DISC--></p></div>
+  <section id="compare"><div class="w"><h2>Put two side by side</h2><div class="pick"><select id="a" aria-label="First account"></select><select id="b" aria-label="Second account"></select></div><p class="verdict" id="vs"></p><div id="cmp"></div></div></section>
+  <section id="changes"><div class="w"><h2>Rules that changed</h2><p>Firms change terms without much notice. Each one we catch is logged here with its source.</p><ul class="log" id="log"><!--LOG--></ul></div></section>
+</main>
+<div class="band" id="method"><div class="w"><h2>How the odds work</h2>
+  <ul>
+    <li>Each account is simulated for up to 90 trading days, through the eval and the funded stage, until it blows, times out or gets paid.</li>
+    <li>The trader risks 12.5% of the max loss per trade in the eval and 10% once funded, takes two trades a day and stops after two losses.</li>
+    <li>One loss in ten tilts them into a double-size trade. Every trade costs $4.</li>
+    <li>Trades are clean stops or targets. The loss limit is live, so a winner that dips through it still kills the account.</li>
+    <li>Fees per payout uses list prices, before any sale. It is the average fee divided by the odds of a payout. It is what one paid account costs once the failures are counted.</li>
+    <li>Contract limits, scaling plans and news rules are not modelled.</li>
+  </ul>
+  <p class="fine">These are simulated odds under stated assumptions, not a forecast and not financial advice. Rules were last checked <span id="upd"><!--UPD--></span>. Confirm them with the firm before you buy.</p>
+</div></div>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
