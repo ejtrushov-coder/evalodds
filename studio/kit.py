@@ -257,6 +257,7 @@ class Show:
         segs=[(q,None,'w') if isinstance(q,str) else (q+(None,'w')[len(q)-1:] if len(q)<3 else q) for q in segs];f=voice.say(' '.join(q[0] for q in segs));a,sr=sf.read(f);e=np.convolve(np.abs(a),np.ones(882)/882,'same');c=np.cumsum((e>.02).astype(float));c/=c[-1];L=[len(voice.re.sub(r'[^a-z0-9]','',q[0].lower())) for q in segs];acc=0;st=[]
         for l in L:st.append(s.t+np.searchsorted(c,acc/sum(L)+2e-4)/sr);acc+=l
         t1=s.t+len(a)/sr;s.V.append((s.t,f))
+        if s.CAP:s.CAP[-1][1]=min(s.CAP[-1][1],max(s.CAP[-1][0]+.2,st[0]-.05)) # one strip at a time
         for k,(sp,cp,kd) in enumerate(segs):
             cp=sp.strip(' .,?!') if cp is None else cp
             if cap and cp:s.CAP.append([st[k]-.05,(st[k+1] if k+1<len(st) else t1+.28)-.05,cp,kd])
