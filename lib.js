@@ -97,4 +97,30 @@ function engineSource(self){
   if(self&&self.postMessage&&!self.document){let job=0;self.onmessage=e=>{const m=e.data,id=job=m.id;let q=0;
     const step=()=>{if(job!==id)return;if(q>=m.plans.length){self.postMessage({id,done:1});return}const p=m.plans[q++];self.postMessage({id,key:p.id,v:stats(toCfg(p,m.t),m.N,20261226)});setTimeout(step,0)};step()}}
   return api}
-if(typeof module!=='undefined')module.exports={engineSource,toCfg,TRADERS,rows,priceText,money,pct};
+/* ---- Shared page pieces, so the built HTML and the live page never drift apart. */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const full=p=>p.plan+' '+p.size,name=p=>p.firm+' '+full(p);
+/* Pit traders wore loud jackets and big letter badges so they could be spotted across the floor. Each account gets both. Pattern: 0 plain, 1 striped, 2 white hem. */
+const LOOK={'lucidflex-50k':['LFX','#1846e0',0],'lucidpro-50k':['LP50','#1846e0',1],'lucidpro-25k':['LP25','#1846e0',2],'p1-elite-50k':['P1E','#7a1fb8',0],'topstep-50k':['TOP','#e3182d',0],'tradeify-select-flex-50k':['TFY','#00857a',0],'mffu-rapid-50k':['MFU','#e82a80',0],'alpha-zero-50k':['ALF','#17130e',0],'apex-intraday-50k':['APX','#e85400',0]};
+const SPARE=['#0077b6','#8a4b08','#3d5a00','#a3003f','#4b4b4b'];
+function look(p){const l=LOOK[p.id];if(l)return{code:l[0],color:l[1],pat:l[2]};let h=0;for(const c of p.id)h=h*31+c.charCodeAt(0)>>>0;return{code:(p.firm[0]+p.plan.slice(0,2)).toUpperCase(),color:SPARE[h%SPARE.length],pat:h%3}}
+const badge=p=>{const l=look(p);return`<span class="bdg p${l.pat}" style="--j:${l.color}" aria-hidden="true">${esc(l.code)}</span>`};
+/* One hundred little people, the paid ones in the account's jacket. */
+function crowd(p,share){const n=Math.round(share*100),l=look(p);let o='';for(let i=0;i<100;i++){const x=(i/5|0)*15+7.5,y=(i%5)*25+3,on=i<n;o+=`<g transform="translate(${x} ${y})"${on?'':' class="out"'}><circle cy="4" r="3.6"/><path d="M-5 19V12.5a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4V19z"/></g>`}
+  return`<svg class="crowd" viewBox="0 0 300 125" role="img" aria-label="${n} of 100 traders get paid" style="--j:${l.color}">${o}</svg>`}
+const NUM=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
+/* Order for each way of ranking. Odds within two points are a tie, and the cheaper one goes first. */
+function order(plans,R,by){const s=[...plans].sort((a,b)=>R[b.id].paid-R[a.id].paid),top=R[s[0].id].paid,tie=new Set(s.filter(p=>top-R[p.id].paid<.02).map(p=>p.id));
+  if(by==='cost')s.sort((a,b)=>(R[a.id].per||1e9)-(R[b.id].per||1e9));else if(by==='speed')s.sort((a,b)=>(R[a.id].days||999)-(R[b.id].days||999)||R[b.id].paid-R[a.id].paid);
+  else s.sort((a,b)=>(tie.has(b.id)-tie.has(a.id))||(tie.has(a.id)?R[a.id].per-R[b.id].per:R[b.id].paid-R[a.id].paid));
+  return{s,tie,top}}
+function finding(plans,R,who){const{s,tie,top}=order(plans,R),a=s[0],n=tie.size,x=Math.round(top*100);if(!R[a.id].per)return`${who}, nobody gets paid at any of these firms.`;
+  if(n<2)return`${who}, ${full(a)} comes out on top: about ${x} in 100 get paid, at ${money(R[a.id].per)} in fees per payout.`;
+  const d=s.filter(p=>tie.has(p.id)).pop();return`${who}, ${NUM[n]?NUM[n].toLowerCase():n} accounts tie at about ${x} in 100. ${full(a)} is the cheapest of them at ${money(R[a.id].per)} in fees per payout, failed tries included. ${full(d)} runs ${money(R[d.id].per)}.`}
+const goTo=(p,cls)=>`<a class="go${cls||''}" href="${esc(p.affiliate||p.url)}" rel="${p.affiliate?'sponsored ':''}nofollow noopener" target="_blank">Go to ${esc(p.firm)}</a>`;
+function boardRow(p,r,mx,o){const l=look(p),when=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+  return`<li data-id="${p.id}" style="--j:${l.color}"><div class="who">${badge(p)}<span class="nm">${esc(full(p))}<small>${esc(p.firm)}</small></span></div>
+<div class="odd"><span class="track p${l.pat}"><i style="width:${(r.paid/mx*100).toFixed(1)}%"></i></span><b>${pct(r.paid)}</b></div>
+<dl><div><dt>Fees per payout</dt><dd>${r.per?money(r.per):'None'}</dd></div><div><dt>Days to first payout</dt><dd>${r.days||'None'}</dd></div><div><dt>Pass the eval</dt><dd>${pct(r.pass)}</dd></div></dl>
+${goTo(p,' sm')}<details${o&&o.open?' open':''}><summary>Rules</summary><div class="more"><table>${rows(p).map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table><div><p>${p.code?`Code ${esc(p.code)}. `:''}Checked ${when(p.checked)}. Sources: ${p.sources.map(s=>`<a href="${esc(s)}" rel="nofollow noopener" target="_blank">${esc(new URL(s).hostname.replace('www.',''))}</a>`).join(', ')}.</p>${p.assumed.length?`<p>Not published by the firm: ${p.assumed.map(esc).join(' ')}</p>`:''}${o&&o.pages?`<p><a href="plans/${p.id}.html">Full page for ${esc(full(p))}</a></p>`:''}</div></div></details></li>`}
+if(typeof module!=='undefined')module.exports={engineSource,toCfg,TRADERS,rows,priceText,money,pct,esc,full,name,look,badge,crowd,order,finding,goTo,boardRow};

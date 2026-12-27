@@ -3,41 +3,66 @@
 <head>
 <meta charset="utf-8">
 <title>EvalOdds: which prop firm eval pays out</title>
-<meta name="claude:search" content="A ranking of futures prop firm evaluation accounts by simulated odds of reaching a first payout. A visitor picks how good a trader they are, or sets their own win rate and risk, and every account re-ranks. Includes rules, fees per payout, a side-by-side comparison and a log of rule changes. Also known as a prop firm comparison site or challenge pass rate calculator.">
-<meta name="description" content="Futures prop firm accounts ranked by simulated odds of getting a first payout, with current rules, fees per payout and a log of every rule change.">
+<meta name="claude:search" content="A live 3D race where 100 simulated traders take each futures prop firm evaluation and the ones who reach a first payout crowd past the finish line. Visitors pick how good the traders are or set their own win rate and risk, scrub through the days, tap a runner to see the same trader under every firm's rules, sort the ranking and compare two accounts. Bright yellow page with little pit traders in colored jackets. Also known as a prop firm comparison site or challenge pass rate calculator.">
+<meta name="description" content="Watch 100 simulated traders take each futures prop firm eval and see how many get paid. Ranked by payout odds, with current rules, fees per payout and every rule change.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306222e'/%3E%3Crect x='6' y='8' width='20' height='6' fill='%23ff2e7e'/%3E%3Crect x='6' y='18' width='12' height='6' fill='%23dff1f7'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffc61a">
+<!--ICON-->
 <!--HEAD-->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500;600&display=swap">
+<!--FONTS-->
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top w"><a class="logo" href="#top">EvalOdds</a><a href="#compare">Compare</a><a href="#changes">Rule changes</a><a href="#method">Method</a></header>
-<main id="top">
+<div class="sun" id="top">
+<header class="top w"><a class="logo" href="#top">EvalOdds</a><nav><a href="#board">Ranking</a><a href="#same">Same trader</a><a href="#compare">Head to head</a><a href="#changes">Rule changes</a><a href="#method">How it works</a></nav></header>
+<main>
   <div class="hero w">
-    <h1 id="h">Which prop firm eval actually pays you</h1>
-    <p id="sub">Every account below was traded thousands of times by the same simulated trader under its real rules.</p>
-    <div class="seg" id="edge" role="group" aria-label="How good is the trader"><button data-e="none" aria-pressed="false">No edge</button><button data-e="small" aria-pressed="true">Small edge</button><button data-e="strong" aria-pressed="false">Strong edge</button><button data-e="own" aria-pressed="false">My numbers</button></div>
+    <h1><span>100 traders take each eval.</span> <span>How many get paid?</span></h1>
+    <div class="set">
+      <p class="q" id="ql">How good are these traders?</p>
+      <div class="seg" id="edge" role="group" aria-labelledby="ql"><button data-e="none" aria-pressed="false">No edge</button><button data-e="small" aria-pressed="true">Small edge</button><button data-e="strong" aria-pressed="false">Strong edge</button><button data-e="own" aria-pressed="false">Me</button></div>
+      <p class="fine" id="who">They win 52% of trades at 1.25 to 1.</p>
+    </div>
     <div id="sl" hidden></div>
-    <p class="fine" id="who"></p>
   </div>
-  <div class="w"><ol id="list"><!--LIST--></ol><p class="fine" id="disc" style="margin-top:12px"><!--DISC--></p></div>
-  <section id="compare"><div class="w"><h2>Put two side by side</h2><div class="pick"><select id="a" aria-label="First account"></select><select id="b" aria-label="Second account"></select></div><p class="verdict" id="vs"></p><div id="cmp"></div></div></section>
-  <section id="changes"><div class="w"><h2>Rules that changed</h2><p>Firms change terms without much notice. Each one we catch is logged here with its source.</p><ul class="log" id="log"><!--LOG--></ul></div></section>
+  <div class="stage"><canvas id="race" role="img" aria-label="Animated race. In one lane per account, 100 simulated traders run toward a first payout. Those who break a rule fall off. The ranking below gives the same results as numbers."></canvas><div class="tags" id="tags" aria-hidden="true"></div></div>
+  <div class="deck w">
+    <button class="play" id="play">Pause</button>
+    <label class="scrub"><span id="day">Day 0 of 90</span><input type="range" id="t" min="0" max="90" step="0.1" value="0" aria-label="Day of the race"></label>
+    <p class="tally"><b id="np">0</b> paid <b id="nb">0</b> blown</p>
+    <button class="ghost" id="again">Race 100 new traders</button>
+  </div>
+  <p class="find w" id="find"><!--FIND--></p>
 </main>
-<div class="band" id="method"><div class="w"><h2>How the odds work</h2>
-  <ul>
-    <li>Each account is simulated for up to 90 trading days, through the eval and the funded stage, until it blows, times out or gets paid.</li>
-    <li>The trader risks 12.5% of the max loss per trade in the eval and 10% once funded, takes two trades a day and stops after two losses.</li>
-    <li>One loss in ten tilts them into a double-size trade. Every trade costs $4.</li>
-    <li>Trades are clean stops or targets. The loss limit is live, so a winner that dips through it still kills the account.</li>
-    <li>Fees per payout uses list prices, before any sale. It is the average fee divided by the odds of a payout. It is what one paid account costs once the failures are counted.</li>
-    <li>Contract limits, scaling plans and news rules are not modelled.</li>
+</div>
+<section id="board"><div class="w">
+  <div class="hd"><h2 id="bh">Ranked by odds of getting paid</h2><div class="seg" id="by" role="group" aria-label="Rank by"><button data-b="odds" aria-pressed="true">Best odds</button><button data-b="cost" aria-pressed="false">Cheapest payout</button><button data-b="speed" aria-pressed="false">Fastest payout</button></div></div>
+  <p class="lede">One race is 100 accounts per firm, so luck shows. These numbers come from 20,000 each.</p>
+  <ol id="list"><!--LIST--></ol>
+  <p class="fine" id="disc"><!--DISC--></p>
+  <button class="ghost" id="share" hidden>Copy a link to my numbers</button>
+</div></section>
+<section id="same" class="sun"><div class="w">
+  <div class="hd"><h2>Same trader, same trades, different rules</h2><button class="play" id="next">Next trader</button></div>
+  <p class="lede" id="tale">Every firm gets the same 100 traders with the same wins and losses in the same order. Tap a runner in the race to follow one.</p>
+  <div class="nine" id="nine"></div>
+  <p class="key"><span><i class="k1"></i>Account balance</span><span><i class="k2"></i>Loss limit. Touch it and the account is gone</span><span><i class="k3"></i>Passed the eval, balance resets</span></p>
+</div></section>
+<section id="compare"><div class="w"><h2>Put two head to head</h2><div class="pick"><div><select id="a" aria-label="First account"></select><div id="ca"></div></div><div><select id="b" aria-label="Second account"></select><div id="cb"></div></div></div><p class="verdict" id="vs"></p><div id="cmp"></div></div></section>
+<section id="changes"><div class="w"><h2>Rules that changed</h2><p class="lede">Firms change terms without much notice. Each one we catch is logged here with its source.</p><ul class="log" id="log"><!--LOG--></ul></div></section>
+<section id="method" class="sun"><div class="w"><h2>How the odds work</h2>
+  <ul class="how">
+    <li><b>The run</b>Each account trades for up to 90 days, through the eval and the funded stage, until it blows, runs out of time or gets paid.</li>
+    <li><b>The trader</b>Risks 12.5% of the max loss per trade in the eval and 10% once funded. Two trades a day, done after two losses. One loss in ten tilts them into a double-size trade. Every trade costs $4.</li>
+    <li><b>The loss limit</b>It is live. A winning trade that dips through it first still kills the account.</li>
+    <li><b>Fees per payout</b>The average fee divided by the odds, at list price. It is what one paid account costs once the failed ones are counted.</li>
+    <li><b>The race</b>Distance is progress toward the target, then toward the first payout. The first race is picked to land close to the full odds. Every race after that is random.</li>
+    <li><b>Left out</b>Contract limits, scaling plans and news rules are not modelled.</li>
   </ul>
   <p class="fine">These are simulated odds under stated assumptions, not a forecast and not financial advice. Rules were last checked <span id="upd"><!--UPD--></span>. Confirm them with the firm before you buy.</p>
-</div></div>
+</div></section>
 <script src="lib.js"></script>
+<script src="race.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
