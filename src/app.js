@@ -1,5 +1,5 @@
 {
-const $=i=>document.getElementById(i),pages=document.documentElement.dataset.pages==='1',still=matchMedia('(prefers-reduced-motion:reduce)').matches,flow=Flow($('flow'));
+const $=i=>document.getElementById(i),ver=document.documentElement.dataset.v?'?v='+document.documentElement.dataset.v:'',pages=document.documentElement.dataset.pages==='1',still=matchMedia('(prefers-reduced-motion:reduce)').matches,flow=Flow($('flow'));
 let O=null,D=null,edge='small',own={...TRADERS.small,name:'My stats'},by='odds',res={},id=0,W=null,open=new Set(),at='',chosen=false,first=true;
 const sl=[['win','Win rate',30,75,1,v=>v+'%'],['rr','Made per $1 risked',.5,4,.05,v=>'$'+(+v).toFixed(2)],['riskE','Eval risk, % of max loss',2.5,50,2.5,v=>v+'%'],['riskF','Funded risk, % of max loss',2.5,50,2.5,v=>v+'%'],['tpd','Trades a day',1,6,1,v=>v]];
 const trader=()=>edge==='own'?own:TRADERS[edge],plan=i=>D.plans.find(p=>p.id===i);
@@ -32,7 +32,7 @@ $('share').onclick=async()=>{const u=location.href.split(/[?#]/)[0]+'?'+sl.map((
 async function start(){
   try{const s=JSON.parse(localStorage.getItem('evalodds'));if(s&&(TRADERS[s.edge]||s.edge==='own')){edge=s.edge;take(s.own||{},(o,k)=>typeof o[k]==='number'?o[k]:NaN)}}catch{}
   const q=new URLSearchParams(location.search);if(q.has('win')){edge='own';take(q,(o,k)=>o.has(k)?+o.get(k):NaN)}
-  D=await(await fetch('data.json')).json();try{const o=await(await fetch('odds.json')).json();if(o.updated===D.updated)O=o}catch{}mark();
+  D=await(await fetch('data.json'+ver)).json();try{const o=await(await fetch('odds.json'+ver)).json();if(o.updated===D.updated)O=o}catch{}mark();
   for(const s of['a','b'])$(s).innerHTML=D.plans.map(p=>`<option value="${p.id}">${esc(name(p))}</option>`).join('');$('b').selectedIndex=4;
   $('acc').innerHTML=D.plans.map(p=>`<option value="${p.id}">${esc(full(p))}</option>`).join('');
   try{const src=[money,pct].map((f,i)=>`const ${['money','pct'][i]}=${f};`).join('')+toCfg+';('+engineSource+')(self)';W=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));W.onmessage=e=>{const m=e.data;if(m.id!==id)return;if(m.done)draw();else res[m.key]=m.v}}catch{}

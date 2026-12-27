@@ -1,5 +1,5 @@
 // Builds the whole site from data.json. No dependencies. Usage: node build.mjs [--preview]
-import {createRequire} from 'module';import fs from 'fs';
+import {createRequire} from 'module';import fs from 'fs';import {createHash} from 'crypto';
 const L=createRequire(import.meta.url)('./lib.js'),D=JSON.parse(fs.readFileSync('data.json','utf8')),preview=process.argv.includes('--preview');
 const g=L.engineSource(null),N=20000,U=D.site.url,{esc,full,name}=L;
 const when=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}),month=new Date(D.updated+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -47,4 +47,7 @@ fs.writeFileSync(`${out}/robots.txt`,`User-agent: *\nAllow: /\nSitemap: ${U}/sit
 fs.writeFileSync(`${out}/changes.xml`,`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>EvalOdds rule changes</title><link>${U}/#changes</link><description>Futures prop firm rule changes with sources</description>${changes.map(c=>`<item><title>${x(name(D.plans.find(p=>p.id===c.plan)))}: ${x(c.what)}</title><link>${U}/plans/${c.plan}.html</link><guid isPermaLink="false">${c.date}-${c.plan}</guid><pubDate>${new Date(c.date+'T12:00:00Z').toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
 fs.writeFileSync(`${out}/llms.txt`,`# EvalOdds\n> Futures prop firm accounts ranked by simulated odds of a first payout. Updated ${D.updated}.\n\n| Account | Payout odds, decent trader | Fees per payout | Price |\n|---|---|---|---|\n${S.map(p=>`| [${name(p)}](${U}/plans/${p.id}.html) | ${L.pct(R[p.id].small.paid)} | ${L.money(R[p.id].small.per)} | ${L.priceText(p)} |`).join('\n')}\n`);
 if(!U.includes('github.io'))fs.writeFileSync(`${out}/CNAME`,new URL(U).hostname);fs.writeFileSync(`${out}/.nojekyll`,'');
-console.log(`built ${urls.length} pages`);
+// ---- stamp every asset with a hash of its content, so a browser never mixes an old stylesheet with a new page
+const V=createHash('sha256');for(const f of['style.css','app.js','flow.js','lib.js','data.json','odds.json'])V.update(fs.readFileSync(`${out}/${f}`));const v=V.digest('hex').slice(0,10);
+for(const u of['/index.html',...urls.slice(1)]){const f=out+u;fs.writeFileSync(f,fs.readFileSync(f,'utf8').replace(/((?:href|src)="(?:\.\.\/)?(?:style\.css|app\.js|flow\.js|lib\.js))"/g,`$1?v=${v}"`).replace('<html lang="en"',`<html lang="en" data-v="${v}"`))}
+console.log(`built ${urls.length} pages, version ${v}`);
