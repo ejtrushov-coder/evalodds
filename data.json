@@ -3,7 +3,7 @@
   "name": "EvalOdds",
   "url": "https://ejtrushov-coder.github.io/evalodds"
  },
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "plans": [
   {
    "id": "lucidflex-50k",
@@ -52,7 +52,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -100,7 +100,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -149,7 +149,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -167,7 +167,7 @@
     "T": 2500,
     "dd": 2000,
     "intra": 0,
-    "lock": 0,
+    "lock": 100,
     "dll": 1000,
     "hard": 1,
     "cons": 0.4,
@@ -181,7 +181,7 @@
     "share": 1,
     "cap": 2000,
     "split": 0.8,
-    "lock": 0,
+    "lock": 100,
     "min": 500,
     "goal": 0,
     "dll": 1000,
@@ -189,7 +189,8 @@
     "intra": 0
    },
    "sources": [
-    "https://www.p1futures.com/pricing/"
+    "https://www.p1futures.com/pricing/",
+    "https://p1futures.com/faqs/"
    ],
    "assumed": [
     "Minimum payout is not published, so $500 is used."
@@ -197,7 +198,7 @@
    "url": "https://www.p1futures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -244,7 +245,7 @@
    "url": "https://www.topstep.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -293,7 +294,7 @@
    "url": "https://tradeify.co",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -340,7 +341,7 @@
    "url": "https://myfundedfutures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -349,7 +350,7 @@
    "plan": "Zero",
    "size": "50K",
    "price": {
-    "fee": 139,
+    "fee": 169,
     "monthly": 1,
     "activation": 0,
     "kind": "list"
@@ -369,27 +370,26 @@
     "dayMin": 200,
     "cons": 0.4,
     "buffer": 0,
-    "share": 1,
+    "share": 0.5,
     "cap": 1500,
     "split": 0.9,
     "lock": 0,
-    "min": 500,
+    "min": 200,
     "goal": 0,
     "dll": 1000,
     "hard": 0,
     "intra": 0
    },
    "sources": [
-    "https://blog.traderspost.io/article/alpha-futures-zero-plan"
+    "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview",
+    "https://alpha-futures.com/product/zero",
+    "https://alpha-futures.com/resources/futures-prop-firm-buffer-vs-drawdown-2026"
    ],
-   "assumed": [
-    "The point where the max loss stops trailing is set at the starting balance.",
-    "Minimum payout is not stated, so $500 is used."
-   ],
+   "assumed": [],
    "url": "https://alpha-futures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   },
   {
@@ -442,11 +442,23 @@
    "url": "https://apextraderfunding.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-26",
+   "checked": "2026-12-27",
    "note": ""
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-27",
+   "plan": "alpha-zero-50k",
+   "what": "Alpha's own page lists $169 a month. We had $139. Each payout is limited to 50% of your profits, where we had 100%, and the minimum payout is $200, where we had $500.",
+   "source": "https://help.alpha-futures.com/en/articles/11771813-zero-account-overview"
+  },
+  {
+   "date": "2026-12-27",
+   "plan": "p1-elite-50k",
+   "what": "Max loss stops trailing at the starting balance plus $100, per P1's own FAQ. We had it stopping at the starting balance.",
+   "source": "https://p1futures.com/faqs/"
+  },
   {
    "date": "2026-12-26",
    "plan": "apex-intraday-50k",
