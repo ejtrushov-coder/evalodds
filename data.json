@@ -3,7 +3,7 @@
   "name": "EvalOdds",
   "url": "https://ejtrushov-coder.github.io/evalodds"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "plans": [
   {
    "id": "lucidflex-50k",
@@ -52,7 +52,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -100,7 +100,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -149,7 +149,7 @@
    "url": "https://lucidtrading.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -198,7 +198,7 @@
    "url": "https://www.p1futures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -245,7 +245,7 @@
    "url": "https://www.topstep.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -263,7 +263,7 @@
     "T": 3000,
     "dd": 2000,
     "intra": 0,
-    "lock": 100,
+    "lock": null,
     "dll": 0,
     "hard": 0,
     "cons": 0.4,
@@ -286,15 +286,14 @@
    },
    "sources": [
     "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+    "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns",
     "https://pickmytrade.trade/prop-firm-faq/tradeify-faq/"
    ],
-   "assumed": [
-    "The point where the max loss stops trailing is set at the starting balance plus $100."
-   ],
+   "assumed": [],
    "url": "https://tradeify.co",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -341,7 +340,7 @@
    "url": "https://myfundedfutures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -389,7 +388,7 @@
    "url": "https://alpha-futures.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   },
   {
@@ -442,11 +441,17 @@
    "url": "https://apextraderfunding.com",
    "affiliate": null,
    "code": null,
-   "checked": "2026-12-27",
+   "checked": "2026-12-30",
    "note": ""
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-30",
+   "plan": "tradeify-select-flex-50k",
+   "what": "Max loss never stops trailing during the eval, per Tradeify's own help page. We had it stopping at the starting balance plus $100. Once funded it still stops there.",
+   "source": "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns"
+  },
   {
    "date": "2026-12-27",
    "plan": "alpha-zero-50k",
